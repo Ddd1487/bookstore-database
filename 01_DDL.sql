@@ -1,0 +1,79 @@
+--- This sql query will make my database
+--- I intend to make each change line by line,
+--- for ease of understanding
+CREATE TABLE Books (
+	 bookId int identity(1,1) primary key,
+	 Title varchar(100) not null,
+	 ISBN varchar(13) not null,
+	 Author varchar(100) not null,
+	 Publisher varchar (100) not null,
+	 PublicationYear INT not null,
+	 Price DECIMAL(10,2) not null
+)
+
+GO
+SELECT * FROM Books
+
+GO
+CREATE TABLE Cities (
+	cityId int identity(1,1) primary key,
+	CityName varchar(100) not null
+)
+
+GO
+SELECT * FROM Cities
+
+GO
+CREATE TABLE Stores (
+	storeId int identity(1,1) primary key,
+	StoreAddress varchar (100) not null,
+	StoreCity varchar (100) not null
+)
+
+GO
+SELECT * FROM Stores
+
+GO
+CREATE TABLE Inventory (
+	inventoryId int identity(1,1) primary key,
+	BookName varchar (100) not null,
+	BookQuantity INT not null
+)
+
+GO
+SELECT * FROM Inventory
+
+GO
+CREATE TABLE Customers (
+	customerId int identity(1,1) primary key,
+	FirstName varchar (100) not null,
+	LastName varchar (100) not null,
+	UserName varchar (100) not null,
+	RegistrationDate INT not null
+)
+
+GO 
+SELECT * FROM Customers
+
+GO
+CREATE TABLE Purchases (
+	purchasesId int identity(1,1) primary key,
+	CustomerName varchar (100) not null,
+	QuantityBought INT not null,
+	OrderDate INT not null
+)
+
+GO 
+SELECT * FROM Purchases
+
+GO
+CREATE TABLE Lending (
+	lendingId int identity(1,1) primary key,
+	LenderName varchar (100) not null,
+	BookName varchar (100) not null,
+	CheckoutDate INT not null,
+	DueDate INT not null
+)
+
+GO 
+SELECT * FROM Lending
