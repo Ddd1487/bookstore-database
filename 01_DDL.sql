@@ -209,3 +209,25 @@ GO
 ALTER TABLE Purchases ADD employeeId INT
 GO
 ALTER TABLE Purchases ADD CONSTRAINT foreignPurchasesEmployees FOREIGN KEY (employeeId) REFERENCES Employees(employeeId)
+
+---------------------------------------------------------
+-- I WILL LOOK AT MY CURRENT SETUP AND MAKE SOME CLEANUP CHANGES
+
+-- im calculating quantity bought twice, lets remove one
+GO
+ALTER TABLE Purchases DROP COLUMN QuantityBought
+GO
+SELECT * FROM Purchases
+-- im also storing price on both books and purchaseslist, i will remove one
+GO
+ALTER TABLE PurchasesList DROP COLUMN Price
+GO
+SELECT * FROM PurchasesList
+----------------------------------------------------------
+-- make checks for every column where needed
+GO
+ALTER TABLE Books ADD CONSTRAINT checkBookPrice CHECK (Price > 0)
+GO
+ALTER TABLE Books ADD CONSTRAINT checkBookPubYear CHECK (PublicationYear BETWEEN -10000 AND 2100)
+--
+
