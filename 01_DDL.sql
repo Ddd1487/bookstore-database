@@ -229,5 +229,25 @@ GO
 ALTER TABLE Books ADD CONSTRAINT checkBookPrice CHECK (Price > 0)
 GO
 ALTER TABLE Books ADD CONSTRAINT checkBookPubYear CHECK (PublicationYear BETWEEN -10000 AND 2100)
---
+GO
+SELECT * FROM Authors
+GO
+ALTER TABLE Authors DROP COLUMN FirstName
+GO
+ALTER TABLE Authors DROP COLUMN LastName
+GO
+ALTER TABLE Authors ADD FirstName varchar(100)
+GO
+ALTER TABLE Authors ADD LastName varchar(100)
 
+GO
+ALTER TABLE Inventory ADD CONSTRAINT checkInventoryBookQuantity CHECK (BookQuantity >= 0)
+
+GO
+ALTER TABLE Employees DROP COLUMN HireDate
+GO
+ALTER TABLE Employees ADD HireDate DATE
+GO
+ALTER TABLE Employees DROP COLUMN HireDate
+GO
+ALTER TABLE Employees ADD HireDate DATE NOT NULL
