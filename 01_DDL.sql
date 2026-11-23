@@ -1,7 +1,8 @@
 --- This sql query will make my database
 --- I intend to make each change line by line,
 --- for ease of understanding
-USE db5
+--CREATE DATABASE db_test2
+USE db_test2
 CREATE TABLE Books (
 	 bookId int identity(1,1) primary key,
 	 Title varchar(100) not null,
@@ -230,6 +231,9 @@ ALTER TABLE Books ADD CONSTRAINT checkBookPrice CHECK (Price > 0)
 GO
 ALTER TABLE Books ADD CONSTRAINT checkBookPubYear CHECK (PublicationYear BETWEEN -10000 AND 2100)
 GO
+ALTER TABLE Books ADD CONSTRAINT uniqueBooksISBN UNIQUE (ISBN)
+
+GO
 SELECT * FROM Authors
 GO
 ALTER TABLE Authors DROP COLUMN FirstName
@@ -251,3 +255,33 @@ GO
 ALTER TABLE Employees DROP COLUMN HireDate
 GO
 ALTER TABLE Employees ADD HireDate DATE NOT NULL
+
+GO
+ALTER TABLE Reviews DROP COLUMN ReviewDate
+GO
+ALTER TABLE Reviews ADD ReviewDate DATE NOT NULL
+GO
+ALTER TABLE Reviews DROP COLUMN Rating
+GO
+ALTER TABLE Reviews ADD Rating DECIMAL(10,1) not null
+GO
+ALTER TABLE Reviews ADD CONSTRAINT checkReviewsRating CHECK (Rating BETWEEN 1 AND 10)
+GO
+ALTER TABLE Reviews DROP COLUMN reviewText
+GO
+ALTER TABLE Reviews ADD ReviewText varchar (400)
+
+GO
+ALTER TABLE Customers DROP COLUMN RegistrationDate
+GO
+ALTER TABLE Customers ADD RegistrationDate DATE NOT NULL
+GO
+ALTER TABLE Customers ADD CONSTRAINT uniqueCustomersUserName UNIQUE (UserName)
+
+GO
+ALTER TABLE Purchases DROP COLUMN OrderDate
+GO
+ALTER TABLE Purchases ADD OrderDate DATE NOT NULL
+
+GO
+ALTER TABLE PurchasesList ADD CONSTRAINT checkPurchasesListQuantity CHECK (Quantity > 0)
