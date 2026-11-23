@@ -77,3 +77,37 @@ CREATE TABLE Lending (
 
 GO 
 SELECT * FROM Lending
+
+--------------------------------------------------
+GO
+CREATE TABLE Authors (
+	authorId int identity(1,1) primary key,
+	FirstName varchar(100) not null,
+	LastName varchar(100) not null
+)
+GO
+CREATE TABLE BookAuthors (
+	bookAuthorsId int identity(1,1) primary key,
+	authorId INT NOT NULL,
+	bookId INT NOT NULL,
+	CONSTRAINT foreignKeyBook FOREIGN KEY (bookId) REFERENCES Books(bookId),
+	CONSTRAINT primaryKeyBook FOREIGN KEY (authorId) REFERENCES Authors
+)
+GO
+SELECT * FROM Authors
+GO
+SELECT * FROM BookAuthors
+GO
+DROP TABLE BookAuthors
+GO
+CREATE TABLE BookAuthors (
+	authorId INT NOT NULL,
+	bookId INT NOT NULL,
+	CONSTRAINT compositePrimaryKey PRIMARY KEY (bookId,authorId),
+	CONSTRAINT foreignKeyAuthor FOREIGN KEY (authorId) REFERENCES Authors(authorId),
+	CONSTRAINT foreignKeyBook FOREIGN KEY (bookId) REFERENCES Books(bookId)
+)
+GO
+SELECT * FROM BookAuthors
+GO
+ALTER TABLE Books DROP COLUMN Author
