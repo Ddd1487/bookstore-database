@@ -1,7 +1,7 @@
 --- This sql query will make my database
 --- I intend to make each change line by line,
 --- for ease of understanding
-USE db
+USE db5
 CREATE TABLE Books (
 	 bookId int identity(1,1) primary key,
 	 Title varchar(100) not null,
@@ -167,3 +167,45 @@ GO
 ALTER TABLE PurchasesList ADD CONSTRAINT foreignPurchasesListBook FOREIGN KEY (bookId) REFERENCES Books(bookId)
 GO
 DROP TABLE Lending
+---------------------------------------------------
+-- ADD 2 MORE USEFUL TABLES, EMPLOYEES AND REVIEWS.
+GO
+CREATE TABLE Reviews (
+	 reviewId int identity(1,1) primary key,
+	 bookId INT NOT NULL,
+	 customerId INT NOT NULL,
+	 reviewText varchar (400) not null
+)
+GO
+SELECT * FROM Reviews
+GO
+ALTER TABLE Reviews ADD CONSTRAINT foreignReviewsBooks FOREIGN KEY (bookId) REFERENCES Books(bookId)
+GO
+ALTER TABLE Reviews ADD CONSTRAINT foreignReviewsCustomers FOREIGN KEY (customerId) REFERENCES Customers(customerId)
+GO
+ALTER TABLE Reviews ADD CONSTRAINT uniqueBooksCustomers UNIQUE (bookId,customerId)
+GO
+ALTER TABLE Reviews ADD Rating INT NOT NULL
+GO
+ALTER TABLE Reviews ADD ReviewDate INT NOT NULL
+
+GO
+CREATE TABLE Employees (
+	 employeeId int identity(1,1) primary key,
+	 storeId INT NOT NULL,
+	 FirstName varchar (100) not null,
+	 LastName varchar (100) not null,
+	 HireDate INT NOT NULL,
+	 Role varchar (100) not null
+)
+GO
+SELECT * FROM Employees
+GO
+ALTER TABLE Employees ADD CONSTRAINT foreignEmployeesStores FOREIGN KEY (storeId) REFERENCES Stores(storeId)
+
+GO
+SELECT * FROM Purchases
+GO
+ALTER TABLE Purchases ADD employeeId INT
+GO
+ALTER TABLE Purchases ADD CONSTRAINT foreignPurchasesEmployees FOREIGN KEY (employeeId) REFERENCES Employees(employeeId)
