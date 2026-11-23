@@ -139,3 +139,31 @@ GO
 ALTER TABLE Stores ADD CONSTRAINT foreignStoreCity FOREIGN KEY (cityId) REFERENCES Cities(cityId)
 GO
 ALTER TABLE Inventory ADD CONSTRAINT uniqueBookStore UNIQUE (bookId,storeId)
+
+-------------------------------------------------
+-- CONNECT PURCHASES
+GO 
+SELECT * FROM Purchases
+GO
+ALTER TABLE Purchases DROP COLUMN CustomerName
+GO
+ALTER TABLE Purchases ADD customerId INT NOT NULL
+GO
+ALTER TABLE Purchases ADD CONSTRAINT foreignPurchasesCustomer FOREIGN KEY (customerId) REFERENCES Customers(customerId)
+-- MAKE ANTOHER TABLE TO TRACK WHAT WAS BOUGHT FROM WHO
+GO
+CREATE TABLE PurchasesList (
+	 purchasesListId int identity(1,1) primary key,
+	 purchasesId INT NOT NULL,
+	 bookId INT NOT NULL,
+	 Quantity INT NOT NULL,
+	 Price INT NOT NULL
+)
+GO
+SELECT * FROM PurchasesList
+GO
+ALTER TABLE PurchasesList ADD CONSTRAINT foreignPurchasesListPurchases FOREIGN KEY (purchasesId) REFERENCES Purchases(purchasesId)
+GO
+ALTER TABLE PurchasesList ADD CONSTRAINT foreignPurchasesListBook FOREIGN KEY (bookId) REFERENCES Books(bookId)
+GO
+DROP TABLE Lending
