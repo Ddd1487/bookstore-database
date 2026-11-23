@@ -1,6 +1,7 @@
 --- This sql query will make my database
 --- I intend to make each change line by line,
 --- for ease of understanding
+USE db
 CREATE TABLE Books (
 	 bookId int identity(1,1) primary key,
 	 Title varchar(100) not null,
@@ -79,6 +80,7 @@ GO
 SELECT * FROM Lending
 
 --------------------------------------------------
+-- CLEANUP AUTHORS
 GO
 CREATE TABLE Authors (
 	authorId int identity(1,1) primary key,
@@ -111,3 +113,29 @@ GO
 SELECT * FROM BookAuthors
 GO
 ALTER TABLE Books DROP COLUMN Author
+
+------------------------------------------
+-- CLEANUP INVENTORY
+GO
+SELECT * FROM Inventory
+GO
+ALTER TABLE Inventory DROP COLUMN BookName
+GO
+ALTER TABLE Inventory ADD bookId INT NOT NULL
+GO
+ALTER TABLE Inventory ADD CONSTRAINT foreignInventoryBook FOREIGN KEY (bookId) REFERENCES Books(bookId)
+-- CONNECT INVENTORY TO STORE, STORE TO CITY
+GO
+ALTER TABLE Inventory ADD storeId INT NOT NULL
+GO
+ALTER TABLE Inventory ADD CONSTRAINT foreignInventoryStore FOREIGN KEY (storeId) REFERENCES Stores(storeId)
+GO
+SELECT * FROM Stores
+GO
+ALTER TABLE Stores DROP COLUMN StoreCity
+GO
+ALTER TABLE Stores ADD cityId INT NOT NULL
+GO
+ALTER TABLE Stores ADD CONSTRAINT foreignStoreCity FOREIGN KEY (cityId) REFERENCES Cities(cityId)
+GO
+ALTER TABLE Inventory ADD CONSTRAINT uniqueBookStore UNIQUE (bookId,storeId)
