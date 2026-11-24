@@ -15,4 +15,4 @@ INSERT INTO Authors (FirstName,LastName) VALUES
 	('ALDOUS', 'HUXLEY'),
 GO
 INSERT INTO Stores (Address) VALUES
-	()
+	( )
