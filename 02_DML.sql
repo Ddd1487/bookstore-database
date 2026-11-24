@@ -124,3 +124,25 @@ INSERT INTO PurchasesList(purchasesId,bookId,Quantity) VALUES
 	(3,1,2),
 	(4,4,1)
 GO
+SELECT * FROM Books
+GO
+SELECT * FROM BookAuthors
+GO
+SELECT * FROM Authors
+GO
+SELECT * FROM Reviews
+GO
+SELECT * FROM Customers
+GO
+SELECT * FROM Purchases
+GO
+SELECT * FROM PurchasesList
+GO
+SELECT * FROM Employees
+GO
+SELECT * FROM Inventory
+GO
+SELECT * FROM Stores
+GO
+SELECT * FROM Cities
+GO
