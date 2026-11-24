@@ -7,3 +7,12 @@ INSERT INTO Cities (CityName) VALUES
 	('Timisoara'),
 	('Iasi')
 GO
+-------------------------
+INSERT INTO Authors (FirstName,LastName) VALUES
+	('SIMON', 'BLACKBURN'),
+	('LEO','TOLSTOY'),
+	('GEORGE','ORWELL'),
+	('ALDOUS', 'HUXLEY'),
+GO
+INSERT INTO Stores (Address) VALUES
+	()
