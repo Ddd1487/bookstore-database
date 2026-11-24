@@ -85,8 +85,8 @@ SELECT * FROM Lending
 GO
 CREATE TABLE Authors (
 	authorId int identity(1,1) primary key,
-	FirstName varchar(100) not null,
-	LastName varchar(100) not null
+	FirstName nvarchar(100) not null,
+	LastName nvarchar(100) not null
 )
 GO
 CREATE TABLE BookAuthors (
@@ -175,7 +175,7 @@ CREATE TABLE Reviews (
 	 reviewId int identity(1,1) primary key,
 	 bookId INT NOT NULL,
 	 customerId INT NOT NULL,
-	 reviewText varchar (400) not null
+	 reviewText nvarchar (400) not null
 )
 GO
 SELECT * FROM Reviews
@@ -194,8 +194,8 @@ GO
 CREATE TABLE Employees (
 	 employeeId int identity(1,1) primary key,
 	 storeId INT NOT NULL,
-	 FirstName varchar (100) not null,
-	 LastName varchar (100) not null,
+	 FirstName nvarchar (100) not null,
+	 LastName nvarchar (100) not null,
 	 HireDate INT NOT NULL,
 	 Role varchar (100) not null
 )
@@ -240,9 +240,9 @@ ALTER TABLE Authors DROP COLUMN FirstName
 GO
 ALTER TABLE Authors DROP COLUMN LastName
 GO
-ALTER TABLE Authors ADD FirstName varchar(100)
+ALTER TABLE Authors ADD FirstName nvarchar(100)
 GO
-ALTER TABLE Authors ADD LastName varchar(100)
+ALTER TABLE Authors ADD LastName nvarchar(100)
 
 GO
 ALTER TABLE Inventory ADD CONSTRAINT checkInventoryBookQuantity CHECK (BookQuantity >= 0)
@@ -269,7 +269,7 @@ ALTER TABLE Reviews ADD CONSTRAINT checkReviewsRating CHECK (Rating BETWEEN 1 AN
 GO
 ALTER TABLE Reviews DROP COLUMN reviewText
 GO
-ALTER TABLE Reviews ADD ReviewText varchar (400)
+ALTER TABLE Reviews ADD ReviewText nvarchar (400)
 
 GO
 ALTER TABLE Customers DROP COLUMN RegistrationDate
