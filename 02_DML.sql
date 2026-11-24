@@ -84,3 +84,43 @@ INSERT INTO Reviews(bookId,customerId,ReviewDate,Rating,ReviewText) VALUES
 	(2,3,'2020-12-12',2.0,'A carefree Russian official has what seems to be a trivial accident...'),
 	(2,1,'2024-07-30',8.3,'This illustrated guide is ideal for those interested in philosophy, politics, history, and literature or who would like to broaden their general understanding of philosophy and the lives of philosophers.')
 GO
+SELECT * FROM Inventory
+GO
+SELECT * FROM Books
+GO
+SELECT * FROM Stores
+GO
+INSERT INTO Inventory(bookId,storeId,BookQuantity) VALUES
+	(1,6,89),
+	(2,1,1089),
+	(3,1,0),
+	(4,2,14),
+	(4,5,67),
+	(3,4,19)
+GO
+SELECT * FROM Purchases
+GO
+SELECT * FROM Customers
+GO
+SELECT * FROM Employees
+GO
+INSERT INTO Purchases(customerId,employeeId,OrderDate) VALUES
+	(3,4,'2026-11-13'),
+	(1,NULL,'2025-01-03'),
+	(2,1,'2020-09-24'),
+	(3,NULL,'2021-06-13')
+GO
+SELECT * FROM PurchasesList
+GO
+SELECT * FROM Purchases
+GO
+SELECT * FROM Books
+GO
+INSERT INTO PurchasesList(purchasesId,bookId,Quantity) VALUES
+	(1,3,12),
+	(1,2,98),
+	(2,1,1),
+	(2,4,3),
+	(3,1,2),
+	(4,4,1)
+GO
