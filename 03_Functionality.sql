@@ -99,16 +99,69 @@ SELECT * FROM Books
 GO
 SELECT * FROM Inventory
 GO
--- Requirement 7: 
--- Description: 
- 
-
--- Requirement 8: Top 3 most popular books
--- Description: 
-
+-- Requirement 7: Which books have no reviews
+-- Description: Show each book that has no review
+SELECT b.bookId, b.Title
+FROM Books b
+WHERE NOT EXISTS 
+(SELECT r2.reviewId FROM Reviews r2 WHERE r2.bookId = b.bookId)
+-- test for req 7:
+GO
+SELECT * FROM Books
+GO
+SELECT * FROM Reviews
+GO
+-- Requirement 8: Biggest fans of Leo Tolstoy
+-- Description: Show which customers rated highest Leo Tolstoys works
+SELECT TOP 1 c.UserName, c.FirstName, c.LastName, AVG(r.Rating) AS Rating
+FROM Customers c JOIN Reviews r ON c.customerId = r.customerId JOIN Books b ON r.bookId = b.bookId JOIN BookAuthors ba ON ba.bookId = b.bookId JOIN Authors a ON a.authorId = ba.authorId
+WHERE a.FirstName IN ('Leo') AND a.LastName = ('Tolstoy')
+GROUP BY c.UserName, c.FirstName, c.LastName
+ORDER BY AVG(r.Rating) DESC
+-- test for req 9:
+GO
+SELECT * FROM Authors
+GO
+SELECT * FROM BookAuthors
+GO
+SELECT * FROM Books
+GO
+SELECT * FROM Reviews
+GO
+SELECT * FROM Customers
+GO
 -- Requirement 9: Which stores have more orders than online orders
 -- Description: Show each store with more orders than online orders
-
-
--- Requirement 10: 
--- Description: 
+SELECT s.storeId, s.StoreAddress, COUNT(p.purchasesId) as NrOfPurchases
+FROM Stores s JOIN Employees e ON s.storeId = e.storeId JOIN Purchases p ON p.employeeId = e.employeeId
+GROUP BY s.storeId, s.StoreAddress
+HAVING COUNT(p.purchasesId) > 
+(SELECT COUNT(pn.purchasesId) 
+FROM Purchases pn
+WHERE pn.employeeId IS NULL)
+-- test for req 9:
+GO
+SELECT * FROM Stores
+GO
+SELECT * FROM Employees
+GO
+SELECT * FROM Purchases
+GO
+-- Requirement 10: Highest paying customers who havent left a review yet
+-- Description: Select the 3 highest paying customers who have no reviews
+SELECT TOP 3 c.UserName, c.FirstName, c.LastName, SUM(pl.Quantity) AS BooksBought
+FROM Customers c JOIN Purchases p ON c.customerId = p.customerId JOIN PurchasesList pl ON pl.purchasesId = p.purchasesId
+WHERE c.customerId NOT IN
+(SELECT r.customerId
+FROM Reviews r)
+GROUP BY c.UserName, c.FirstName, c.LastName
+-- test for req 10
+GO
+SELECT * FROM Customers
+GO
+SELECT * FROM Reviews
+GO
+SELECT * FROM PurchasesList
+GO
+SELECT * FROM Purchases
+GO
