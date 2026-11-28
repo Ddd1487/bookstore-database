@@ -248,3 +248,43 @@ INSERT INTO PurchasesList(purchasesId,bookId,Quantity) VALUES
 	(9,3,2),
 	(10,7,1)
 GO
+INSERT INTO Purchases(customerId, employeeId,OrderDate) VALUES
+	(6,2,'2026-12-06'),
+	(8,5,'2026-10-17'),
+	(2,5,'2026-03-11'),
+	(1,1,'2026-09-23'),
+	(1,4,'2026-08-11'),
+	(4,3,'2026-12-18')
+GO
+SELECT * FROM PurchasesList
+GO
+SELECT * FROM Purchases
+GO
+SELECT * FROM Books
+GO
+INSERT INTO PurchasesList(purchasesId,bookId,Quantity) VALUES
+	(11,1,14),
+	(12,8,22),
+	(13,5,80),
+	(14,4,1),
+	(15,7,2),
+	(16,6,2)
+GO
+GO
+SELECT * FROM Authors
+GO
+SELECT * FROM BookAuthors
+GO
+SELECT * FROM Books
+GO
+SELECT * FROM Reviews
+GO
+SELECT * FROM Customers
+GO
+INSERT INTO Reviews(bookId, customerId, ReviewDate, Rating) VALUES
+	(2,4,'2023-08-12',7.8),
+	(2,6,'2019-03-03',2.7),
+	(5,3,'2025-08-29',3.2),
+	(5,2,'2016-01-08',9.7),
+	(5,8,'2025-05-15',5.4)
+GO

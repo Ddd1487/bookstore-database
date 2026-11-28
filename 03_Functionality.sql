@@ -7,7 +7,7 @@ GO
 SELECT a.authorId, a.FirstName, a.LastName, SUM(i.BookQuantity) AS TotalBooks
 FROM Authors a JOIN BookAuthors ba ON a.authorId = ba.authorId JOIN Books b ON b.bookid=ba.bookId JOIN Inventory i ON i.bookId = b.bookId
 GROUP BY a.authorID, a.FirstName, a.LastName
-HAVING SUM(i.BookQuantity) < 100
+HAVING SUM(i.BookQuantity) < 1005
 
 -- test for req1
 GO
@@ -88,9 +88,10 @@ SELECT * FROM Books
 GO
 -- Requirement 6: See in each inventory what populat books are out of stock
 -- Description: Calculate which inventories have popular items (sold this year) with less than 50 pieces, order by urgency of least amount of pieces
-SELECT i.inventoryId, b.Title, b.ISBN, i.BookQuantity
+SELECT i.inventoryId, b.Title, b.ISBN, i.BookQuantity as TotalQuantityAvailable
 FROM Purchases p JOIN PurchasesList pl ON p.purchasesId = pl.purchasesId JOIN Books b ON b.bookId = pl.bookId JOIN Inventory i ON i.bookId = b.bookId
-WHERE i.BookQuantity < 50 AND p.OrderDate >= '2026-01-01'
+WHERE p.OrderDate >= '2026-01-01' AND
+i.BookQuantity < 50
 ORDER BY i.BookQuantity
 -- test for req 6
 GO
@@ -104,7 +105,7 @@ SELECT * FROM Inventory
 GO
 -- Requirement 7: Which books have no reviews
 -- Description: Show each book that has no review
-SELECT b.bookId, b.Title
+SELECT b.bookId, b.Title, b.ISBN
 FROM Books b
 WHERE NOT EXISTS 
 (SELECT r2.reviewId 
@@ -118,7 +119,7 @@ SELECT * FROM Reviews
 GO
 -- Requirement 8: Biggest fans of Leo Tolstoy
 -- Description: Show which customers rated highest Leo Tolstoys works
-SELECT TOP 1 c.UserName, c.FirstName, c.LastName, AVG(r.Rating) AS Rating
+SELECT TOP 3 c.UserName, c.FirstName, c.LastName, AVG(r.Rating) AS Rating
 FROM Customers c JOIN Reviews r ON c.customerId = r.customerId JOIN Books b ON r.bookId = b.bookId JOIN BookAuthors ba ON ba.bookId = b.bookId JOIN Authors a ON a.authorId = ba.authorId
 WHERE a.FirstName IN ('Leo') AND a.LastName = ('Tolstoy')
 GROUP BY c.UserName, c.FirstName, c.LastName
@@ -144,6 +145,7 @@ HAVING COUNT(p.purchasesId) >
 (SELECT COUNT(pn.purchasesId) 
 FROM Purchases pn
 WHERE pn.employeeId IS NULL)
+ORDER BY NrOfPurchases DESC
 -- test for req 9:
 GO
 SELECT * FROM Stores
@@ -152,14 +154,16 @@ SELECT * FROM Employees
 GO
 SELECT * FROM Purchases
 GO
--- Requirement 10: Highest paying customers who havent left a review yet
--- Description: Select the 3 highest paying customers who have no reviews
-SELECT TOP 3 c.UserName, c.FirstName, c.LastName, SUM(pl.Quantity) AS BooksBought
+-- Requirement 10: Highest paying customers who havent left a text review yet
+-- Description: Select the 3 highest paying customers who reviewed but left no text
+SELECT TOP 3 c.customerId,c.UserName, c.FirstName, c.LastName, SUM(pl.Quantity) AS BooksBought
 FROM Customers c JOIN Purchases p ON c.customerId = p.customerId JOIN PurchasesList pl ON pl.purchasesId = p.purchasesId
 WHERE c.customerId NOT IN
 (SELECT r.customerId
-FROM Reviews r)
-GROUP BY c.UserName, c.FirstName, c.LastName
+FROM Reviews r
+WHERE r.ReviewText IS NOT NULL)
+GROUP BY c.UserName, c.FirstName, c.LastName, c.customerId
+ORDER BY BooksBought DESC
 -- test for req 10
 GO
 SELECT * FROM Customers
