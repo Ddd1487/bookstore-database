@@ -1,5 +1,6 @@
 -- I will try to populate the database from outside to inside, meaning i will populate the leafs first, 
 -- which are not referenced by anything, and worky my way to the most important tables like Books
+USE db_test2
 GO
 INSERT INTO Cities (CityName) VALUES
 	('Cluj-Napoca'), 
