@@ -1,8 +1,11 @@
 --- This sql query will make my database
 --- I intend to make each change line by line,
 --- for ease of understanding
---CREATE DATABASE db_test2
-USE db_test2
+GO
+CREATE DATABASE db_test5
+GO
+USE db_test5
+GO
 CREATE TABLE Books (
 	 bookId int identity(1,1) primary key,
 	 Title varchar(100) not null,

@@ -1,6 +1,7 @@
 -- I will try to populate the database from outside to inside, meaning i will populate the leafs first, 
 -- which are not referenced by anything, and worky my way to the most important tables like Books
-USE db_test2
+GO
+USE db_test5
 GO
 INSERT INTO Cities (CityName) VALUES
 	('Cluj-Napoca'), 
@@ -146,4 +147,104 @@ GO
 SELECT * FROM Stores
 GO
 SELECT * FROM Cities
+GO
+--------------------------------------------
+-- INSERTIONS FOR MY QUERIES
+GO
+INSERT INTO Books (Title, ISBN, Publisher, PublicationYear,Price) VALUES
+	('Anna Karenina','9781454965817','Union Square',2026,155.00),
+	('The Idiot','9781853261756','Wordsworth Editions',1996,35.00),
+	('The Metamorphosis','9781035072378','Macmillan Collectors Library',2026,76.00),
+	('Moby Dick','9798217036004','Clarkson Potter',2026,167.00)
+GO
+GO
+SELECT * FROM Authors
+GO
+SELECT * FROM Books
+GO
+INSERT INTO Authors (FirstName, LastName) VALUES
+	('Fyodor Mikhailovich','Dostoevsky'),
+	('Franz','Kafka'),
+	('Herman','Melville')
+GO
+SELECT * FROM Authors
+GO
+SELECT * FROM Books
+GO
+SELECT * FROM BookAuthors
+GO
+INSERT INTO BookAuthors (authorId, bookId) VALUES
+	(2,5),
+	(6,6),
+	(7,7),
+	(8,8)
+GO
+GO
+INSERT INTO Inventory(BookQuantity, bookId, storeId) VALUES
+	(900,8,7),
+	(13,7,3),
+	(20,6,2),
+	(46,5,5),
+	(24,5,4),
+	(2,7,4),
+	(120,3,6),
+	(54,4,1),
+	(7,1,4)
+GO
+GO
+SELECT * FROM Reviews
+GO
+SELECT * FROM Customers
+GO
+SELECT * FROM Books
+GO
+INSERT INTO Customers(FirstName, LastName, UserName, RegistrationDate) VALUES
+	('Grigore','Marinescu','Latiff','2020-11-03'),
+	('Damian','Stănescu','Haster','2019-01-07'),
+	('Sava','Dudău','Thfuriene','2025-05-29'),
+	('Sandu','Postolache','Hosly1994','2016-08-17'),
+	('Marcela','Goian','Thabould','2026-06-30')
+GO
+INSERT INTO Reviews(bookId, customerId, ReviewDate, Rating) VALUES
+	(1,8,'2019-02-24',6.8),
+	(8,8,'2019-06-18',9.7),
+	(6,5,'2026-06-19',3.2),
+	(6,4,'2018-11-18',7.7),
+	(6,7,'2020-03-05',2.4)
+GO
+GO
+SELECT * FROM Stores
+GO
+SELECT * FROM Purchases
+GO
+SELECT * FROM Books
+GO
+SELECT * FROM Customers
+GO
+SELECT * FROM Employees
+GO
+INSERT INTO Purchases(customerId, employeeId,OrderDate) VALUES
+	(7,2,'2016-12-06'),
+	(5,3,'2019-10-17'),
+	(4,5,'2023-03-11'),
+	(8,3,'2024-09-23'),
+	(2,5,'2021-08-11'),
+	(5,2,'2018-12-18')
+GO
+SELECT * FROM PurchasesList
+GO
+SELECT * FROM Purchases
+GO
+SELECT * FROM Books
+GO
+INSERT INTO PurchasesList(purchasesId,bookId,Quantity) VALUES
+	(5,7,1),
+	(6,5,12),
+	(7,2,4),
+	(7,8,1),
+	(7,6,2),
+	(8,4,9),
+	(9,7,3),
+	(9,3,2),
+	(10,7,1)
 GO

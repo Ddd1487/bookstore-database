@@ -1,6 +1,6 @@
 -- THis query will contain my 10 complex queries
 
-USE db_test2
+USE db_test5
 -- Requirement 1: Select authors who have less than 100 books in each inventory
 -- Description: For each author, calculate which have less than 100 books in total across inventories
 GO
@@ -19,29 +19,32 @@ SELECT * FROM Books
 GO
 SELECT * FROM Inventory
 GO
--- Requirement 2: How many customers are in each city
--- Description: Calculate how many customers does each city have
-GO
-SELECT c.cityId, c.CityName, COUNT(DISTINCT p.customerId) as NrOfCustomers
-FROM Cities c LEFT JOIN Stores s ON c.cityId = s.cityId LEFT JOIN Employees e ON s.storeId = e.storeId LEFT JOIN Purchases p ON p.employeeId = e.employeeId
-GROUP BY c.cityId, c.CityName
--- note: i need a few more orders in the same city by the same customers to test DISTINCT, i will add them later
+-- Requirement 2: Add more quantity in inventories in Cluj-Napoc
+-- Description: Add 30 pieces to books which have less than 20 pieces in an inventory in Cluj-Napoca
+UPDATE Inventory
+SET BookQuantity = BookQuantity + 30
+WHERE BookQuantity < 20 AND 
+storeId IN
+(SELECT s.storeId
+FROM Stores s JOIN Cities c ON s.cityId = c.cityId
+WHERE c.CityName = 'Cluj-Napoca')
 -- test for req 2
 GO
-SELECT * FROM Cities
+SELECT * FROM Inventory
+GO
+SELECT * FROM Books
 GO
 SELECT * FROM Stores
 GO
-SELECT * FROM Employees
-GO
-SELECT * FROM Purchases
+SELECT * FROM Cities
 GO
 -- Requirement 3: Show the average rating of each author
 -- Description: Each author will get an average of their books average
 GO
 SELECT a.authorId, a.FirstName, a.lastName, AVG(r.Rating) as AverageRating
-FROM Authors a JOIN BookAuthors ba ON a.authorId = ba.AuthorId JOIN Books b ON ba.bookId = b.bookId JOIN Reviews r ON r.bookId = b.bookId
+FROM Authors a LEFT JOIN BookAuthors ba ON a.authorId = ba.AuthorId LEFT JOIN Books b ON ba.bookId = b.bookId LEFT JOIN Reviews r ON r.bookId = b.bookId
 GROUP BY a.authorId, a.FirstName, a.LastName
+OrDER BY AverageRating DESC
 -- test for req 3
 GO
 SELECT * FROM Authors
@@ -58,7 +61,7 @@ GO
 SELECT s.StoreId, s.StoreAddress, SUM(pl.Quantity) as NrOfBooksPurchased
 FROM Stores s JOIN Employees e ON s.storeId = e.storeId INNER JOIN Purchases p ON p.employeeId = e.employeeId JOIN PurchasesList pl ON p.purchasesId = pl.purchasesId
 GROUP BY s.storeId, s.StoreAddress
-ORDER BY SUM(pl.Quantity)
+ORDER BY SUM(pl.Quantity) DESC
 -- test for req 4
 GO
 SELECT * FROM Stores
@@ -104,7 +107,9 @@ GO
 SELECT b.bookId, b.Title
 FROM Books b
 WHERE NOT EXISTS 
-(SELECT r2.reviewId FROM Reviews r2 WHERE r2.bookId = b.bookId)
+(SELECT r2.reviewId 
+FROM Reviews r2 
+WHERE r2.bookId = b.bookId)
 -- test for req 7:
 GO
 SELECT * FROM Books
