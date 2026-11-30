@@ -1,6 +1,9 @@
 -- THis query will contain my 10 complex queries
+GO
+-- USE db_test7
+GO
 
-USE db_test5
+---------------------------------------------------------------------------------------
 -- Requirement 1: Select authors who have less than 100 books in each inventory
 -- Description: For each author, calculate which have less than 100 books in total across inventories
 GO

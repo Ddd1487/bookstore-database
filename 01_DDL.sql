@@ -2,9 +2,9 @@
 --- I intend to make each change line by line,
 --- for ease of understanding
 GO
-CREATE DATABASE db_test5
+--CREATE DATABASE db_test7
 GO
-USE db_test5
+--USE db_test7
 GO
 CREATE TABLE Books (
 	 bookId int identity(1,1) primary key,
