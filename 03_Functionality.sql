@@ -1,6 +1,6 @@
 -- THis query will contain my 10 complex queries
 GO
--- USE db_test7
+USE db_test13
 GO
 
 ---------------------------------------------------------------------------------------
@@ -81,9 +81,9 @@ GO
 -- Requirement 4: Show the most popular store based on number of books purchases
 -- Description: Group by nr of purchases in each store
 GO
-SELECT s.StoreId, s.StoreAddress, SUM(pl.Quantity) as NrOfBooksPurchased
-FROM Stores s JOIN Employees e ON s.storeId = e.storeId INNER JOIN Purchases p ON p.employeeId = e.employeeId JOIN PurchasesList pl ON p.purchasesId = pl.purchasesId
-GROUP BY s.storeId, s.StoreAddress
+SELECT c.CityName,s.StoreId, s.StoreAddress, SUM(pl.Quantity) as NrOfBooksPurchased
+FROM Cities c JOIN Stores s ON c.cityId = s.cityId JOIN Employees e ON s.storeId = e.storeId INNER JOIN Purchases p ON p.employeeId = e.employeeId JOIN PurchasesList pl ON p.purchasesId = pl.purchasesId
+GROUP BY s.storeId, s.StoreAddress, c.CityName
 ORDER BY SUM(pl.Quantity) DESC
 -- test for req 4
 GO
